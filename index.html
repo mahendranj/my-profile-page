@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahendran J — C++ / Windows Engineer & Gemini AI Websites, Chatbots & Booking Agents</title>
+  <meta name="description" content="Mahendran J — Sr. Lead Software Engineer with 16+ years in C++, Win32 File API, and data recovery, now also building Gemini AI websites, mobile apps, chatbots, and booking agents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & THEME
+       ============================================================ */
+    :root {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.08);
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.1);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 45px -12px rgba(15, 23, 42, 0.14);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      --container: 1120px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-elevated: #111827;
+      --bg-subtle: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(129, 140, 248, 0.14);
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.12);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 45px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      margin: 0 0 0.6rem;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    p { margin: 0 0 1rem; color: var(--text-muted); }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, input, textarea, select { font: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section { padding: 80px 0; }
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px -4px rgba(79, 70, 229, 0.55);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px -4px rgba(5, 150, 105, 0.5);
+    }
+    .btn-accent:hover { filter: brightness(0.94); }
+    .btn-outline {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+    }
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+    .btn-sm { padding: 8px 14px; font-size: 0.85rem; }
+    .btn-block { width: 100%; }
+
+    /* ============================================================
+       SETUP BANNER
+       ============================================================ */
+    .setup-banner {
+      background: var(--warning-soft);
+      border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+      color: var(--text);
+      font-size: 0.85rem;
+      padding: 10px 0;
+    }
+    .setup-banner .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .setup-banner code {
+      background: rgba(15, 23, 42, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+    }
+    [data-theme="dark"] .setup-banner code {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 250, 252, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="dark"] .navbar {
+      background: rgba(11, 17, 32, 0.84);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.12rem;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #059669);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--bg-subtle);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--primary); }
+    .mobile-menu-btn { display: none; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      padding: 68px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -120px auto auto 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 420px;
+      background: radial-gradient(ellipse at center, rgba(79, 70, 229, 0.14), rgba(5, 150, 105, 0.08) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.2);
+    }
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5, #059669);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    [data-theme="dark"] .gradient-text {
+      background: linear-gradient(135deg, #818cf8, #34d399);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 1.06rem;
+      max-width: 580px;
+      margin-bottom: 26px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+
+    .profile-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+    .avatar-wrap {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #4f46e5, #059669);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .profile-meta {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .profile-meta li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .social-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .social-chip {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .social-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ============================================================
+       CARDS & GRIDS
+       ============================================================ */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .skill-group { margin-bottom: 18px; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+      margin-bottom: 9px;
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .pill {
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ============================================================
+       EXPERIENCE TIMELINE
+       ============================================================ */
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+    .exp-card {
+      border-left: 3px solid var(--primary);
+    }
+    .exp-card.current {
+      border-left-color: var(--accent);
+    }
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .exp-company {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .exp-date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .exp-bullets {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 22px;
+    }
+    .edu-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .edu-item strong { font-size: 0.95rem; }
+    .edu-item span { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* ============================================================
+       SERVICES
+       ============================================================ */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .service-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 12px 32px -12px rgba(79, 70, 229, 0.25);
+    }
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+    .service-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.52rem;
+      font-weight: 700;
+      margin: 12px 0 4px;
+      color: var(--text);
+    }
+    .service-price span {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+    .service-features {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 22px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex-grow: 1;
+    }
+    .service-features li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    /* ============================================================
+       PORTFOLIO
+       ============================================================ */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .work-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .work-thumb {
+      height: 136px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      padding: 16px;
+      text-align: center;
+    }
+    .work-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .work-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .work-body p {
+      font-size: 0.88rem;
+      flex-grow: 1;
+    }
+    .work-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .work-meta span {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-soft);
+    }
+
+    /* ============================================================
+       PAYMENT HUB
+       ============================================================ */
+    .pay-section {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .pay-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .currency-toggle {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      margin-bottom: 14px;
+    }
+    .currency-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .currency-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+    .preset-amounts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .preset-btn {
+      padding: 9px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .amount-input-wrap { position: relative; }
+    .amount-symbol {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+    .amount-input-wrap input {
+      padding-left: 34px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .service-track-tabs {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .track-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .track-tab.active {
+      background: var(--bg-elevated);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .services-panel { display: none; }
+    .services-panel.active { display: block; }
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .work-thumb.has-img {
+      padding: 0;
+    }
+    .work-action {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .work-action:hover { text-decoration: underline; }
+    .price-meta {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .pay-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+    .pay-tab:hover { border-color: var(--border-strong); color: var(--text); }
+    .pay-tab.active {
+      background: var(--bg-elevated);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .pay-tab-icon { font-size: 1.15rem; }
+    .pay-panel { display: none; }
+    .pay-panel.active { display: block; }
+    .upi-box {
+      display: grid;
+      grid-template-columns: 184px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .qr-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: grid;
+      place-items: center;
+      width: 184px;
+      height: 184px;
+    }
+    .qr-frame img {
+      width: 160px;
+      height: 160px;
+      border-radius: 6px;
+    }
+    .copy-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      margin: 10px 0 14px;
+      word-break: break-all;
+    }
+    .gateway-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: var(--bg-subtle);
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0 18px;
+    }
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .dual-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .confirm-strip {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       CONTACT & FOOTER
+       ============================================================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      margin-bottom: 12px;
+      transition: border-color 0.15s;
+    }
+    .contact-item:hover { border-color: var(--primary); }
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+    .contact-item strong {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* ============================================================
+       TOAST
+       ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .step-card {
+      position: relative;
+      padding: 22px;
+    }
+    .step-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      margin-bottom: 12px;
+    }
+    .support-card {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(135deg, var(--bg-elevated), var(--primary-soft));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+    }
+    .support-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .btn-coffee {
+      background: #ffdd00;
+      color: #0f172a;
+      font-weight: 700;
+      box-shadow: 0 6px 18px -6px rgba(202, 138, 4, 0.55);
+    }
+    .btn-coffee:hover { filter: brightness(0.96); }
+    .invoice-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 4px 0 0;
+    }
+    .invoice-note a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid, .pay-layout, .contact-grid, .edu-grid, .support-card {
+        grid-template-columns: 1fr;
+      }
+      .services-grid, .work-grid, .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 680px) {
+      .section { padding: 56px 0; }
+      .services-grid, .work-grid, .dual-cards, .process-grid {
+        grid-template-columns: 1fr;
+      }
+      .upi-box {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+      .pay-tabs { grid-template-columns: repeat(3, 1fr); }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 12px 20px 18px;
+        box-shadow: var(--shadow-md);
+      }
+      .nav-links.open { display: flex; }
+      .mobile-menu-btn { display: grid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Setup Banner -->
+  <div class="setup-banner" id="setupBanner">
+    <div class="container">
+      <span>
+        <strong>Ready to personalize:</strong> Update your <code>buyMeACoffeeUrl</code> and <code>fiverrGigUrl</code> in <code>CONFIG</code> below (and your invoice payment links in <code>pay.html</code>).
+      </span>
+      <button class="btn btn-sm btn-outline" id="dismissBanner" type="button">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" id="brandMark">MJ</span>
+        <span id="brandName">Mahendran J</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#process">How We Work</a>
+        <a href="#services">Services</a>
+        <a href="#work">Projects</a>
+        <a href="#support">Support</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light or dark mode" title="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm">Discuss Project</a>
+        <button class="icon-btn mobile-menu-btn" id="menuToggle" type="button" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="availabilityText">Available for C++ / Windows consulting & freelance projects</span>
+          </div>
+
+          <h1>
+            <span class="gradient-text">C++ / Windows</span> engineering & <span class="gradient-text">Gemini AI</span> websites, chatbots & booking agents.
+          </h1>
+
+          <p class="hero-subtitle" id="heroBio">
+            Sr. Lead Software Engineer with 16+ years building reliable C++/Win32 data recovery systems — and now helping businesses launch fast AI websites, mobile apps, 24/7 chatbots, and scheduling agents.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Start a Conversation →</a>
+            <a href="demo-booking-bot.html" class="btn btn-accent">Try Live Booking Bot</a>
+            <a id="heroFiverrBtn" href="https://www.fiverr.com/yourhandle" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Order on Fiverr</a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="stat-value">16+ yrs</div>
+              <div class="stat-label">C++ / Windows Engineering</div>
+            </div>
+            <div>
+              <div class="stat-value">95%</div>
+              <div class="stat-label">On-Time Feature Delivery</div>
+            </div>
+            <div>
+              <div class="stat-value">14+</div>
+              <div class="stat-label">Shipped Desktop Products</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="avatar-wrap" id="avatarWrap">MJ</div>
+          <h3 id="profileCardName">Mahendran J</h3>
+          <p id="profileCardRole" style="margin-bottom: 0; font-weight: 500; color: var(--primary);">
+            Sr. Lead Software Engineer • Freelancer • Consultant
+          </p>
+
+          <ul class="profile-meta">
+            <li><span>📍</span> <span id="profileLocation">Bengaluru, Karnataka, India</span></li>
+            <li><span>💻</span> <span>C++ / Win32 API • Gemini AI • Next.js • n8n</span></li>
+            <li><span>🗣️</span> <span>English, Hindi, Tamil, Kannada, Telugu</span></li>
+            <li><span>💳</span> <span>UPI, Razorpay, Stripe, PayPal & Fiverr</span></li>
+          </ul>
+
+          <a href="#pay" class="btn btn-accent btn-block">Quick Pay / Invoice Settlement</a>
+
+          <div class="social-row" id="socialLinks"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About & Skills -->
+    <section class="section" id="about" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">About & Expertise</span>
+          <h2 class="section-title">Deep systems expertise backed by proven product delivery</h2>
+          <p>From low-level file system recovery and Win32 APIs to legacy codebase modernization and leading cross-platform teams (Windows, Mac/iOS, Android).</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <h3>Professional Summary</h3>
+            <p>
+              I am a <strong>Lead Software Engineer</strong> based in Bengaluru with <strong>16+ years of hands-on experience</strong> designing, developing, and maintaining high-reliability <strong>C/C++ applications</strong> for data recovery, file repair, secure data erasure, and Windows desktop utilities.
+            </p>
+            <p>
+              I apply <strong>Design Patterns, SOLID principles, and memory-safe engineering practices</strong> to turn complex legacy codebases into clean, reusable architectures — achieving faster bug resolution (30% improvement) and higher team productivity (+15%).
+            </p>
+            <p style="margin-bottom: 0;">
+              For consulting engagements, freelance development, or business support, you can pay securely via <strong>UPI (0% fee in India)</strong>, <strong>Razorpay</strong>, <strong>Stripe</strong>, or <strong>PayPal / Buy Me a Coffee</strong>.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="skill-group">
+              <h4>Gemini AI, Web & Automation</h4>
+              <div class="pill-list">
+                <span class="pill">AI Enablement</span>
+                <span class="pill">AI Personalization</span>
+                <span class="pill">Responsible AI</span>
+                <span class="pill">Gemini AI</span>
+                <span class="pill">Chatbots & Booking Agents</span>
+                <span class="pill">RAG & Vision AI</span>
+                <span class="pill">Next.js / React</span>
+                <span class="pill">Flutter / React Native</span>
+                <span class="pill">n8n & WhatsApp Flows</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Languages & Core</h4>
+              <div class="pill-list">
+                <span class="pill">C++ (Expert)</span>
+                <span class="pill">C (Advanced)</span>
+                <span class="pill">C# (Intermediate)</span>
+                <span class="pill">Python</span>
+                <span class="pill">Java</span>
+                <span class="pill">OOP / SOLID</span>
+                <span class="pill">Design Patterns</span>
+                <span class="pill">DSA</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Windows, APIs & Frameworks</h4>
+              <div class="pill-list">
+                <span class="pill">Win32 File API</span>
+                <span class="pill">STL & BOOST</span>
+                <span class="pill">ATL / MFC</span>
+                <span class="pill">COM / MAPI Automation</span>
+                <span class="pill">WMI</span>
+                <span class="pill">Task Scheduler 2.0</span>
+                <span class="pill">Berkeley Sockets</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Debugging, Data & Release</h4>
+              <div class="pill-list">
+                <span class="pill">Visual Studio Remote Debug</span>
+                <span class="pill">Crash Dump (.DMP)</span>
+                <span class="pill">WinHex</span>
+                <span class="pill">SQLite & PostgreSQL</span>
+                <span class="pill">InnoSetup (Pascal)</span>
+                <span class="pill">Doxygen</span>
+                <span class="pill">V-Model SDLC</span>
+                <span class="pill">XP (TDD, CI, Refactoring)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section class="section" id="experience" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Career Timeline</span>
+          <h2 class="section-title">Work experience & credentials</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="card exp-card current">
+            <div class="exp-head">
+              <div>
+                <h3 style="margin-bottom: 2px;">Senior Lead Software Engineer</h3>
+                <div class="exp-company">TVM Signalling & Transportation Systems Pvt. Ltd. • Bengaluru</div>
+              </div>
+              <span class="exp-date">09/2024 – Present</span>
+            </div>
+            <p style="margin-bottom: 0; font-size: 0.93rem;">
+              Delivering robust C++ solutions following <strong>V-Model SDLC</strong> in an ISO 9001:2015, ISO 27001, CMMI Dev Level 3, and ISO 45001 compliant engineering environment.
+            </p>
+          </article>
+
+          <article class="card exp-card">
+            <div class="exp-head">
+              <div>
+                <h3 style="margin-bottom: 2px;">Principal Software Engineer</h3>
+                <div class="exp-company">Remo Software • Bengaluru (13 yrs 5 mos total)</div>
+              </div>
+              <span class="exp-date">04/2019 – 09/2024</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Collaborated across Android, Mac/iOS, Windows, and QA teams — accelerating product launch timelines by 20%.</li>
+              <li>Mentored junior developers (+15% productivity), improved bug resolution speed by 30%, and maintained a 95% on-time delivery rate.</li>
+              <li>Resolved client-end issues via Visual Studio remote debugging, reducing client-reported bugs by 25%.</li>
+            </ul>
+          </article>
+
+          <article class="card exp-card">
+            <div class="exp-head">
+              <div>
+                <h3 style="margin-bottom: 2px;">Lead Software Engineer</h3>
+                <div class="exp-company">Remo Software • Bengaluru</div>
+              </div>
+              <span class="exp-date">05/2017 – 03/2019</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Modernized legacy C++/MFC data recovery and file repair codebases, improving maintainability and processing speed.</li>
+              <li>Assigned tasks by team strengths (+25% faster completion) and established Dev–QA channels (30% faster issue resolution).</li>
+            </ul>
+          </article>
+
+          <article class="card exp-card">
+            <div class="exp-head">
+              <div>
+                <h3 style="margin-bottom: 2px;">Senior Software Engineer</h3>
+                <div class="exp-company">Remo Software • Bengaluru</div>
+              </div>
+              <span class="exp-date">05/2011 – 04/2017</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Generated and analyzed Windows Crash Dump (<code>.DMP</code>) files to resolve stability bottlenecks and minimize downtime.</li>
+              <li>Built reusable project skeletons for data recovery and file repair, improving development efficiency by 30%.</li>
+            </ul>
+          </article>
+
+          <article class="card exp-card">
+            <div class="exp-head">
+              <div>
+                <h3 style="margin-bottom: 2px;">Software Developer</h3>
+                <div class="exp-company">Disk Doctors Pvt. Ltd. • Bengaluru</div>
+              </div>
+              <span class="exp-date">02/2008 – 04/2011</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Conducted R&D on audio/video media file formats and implemented Win32 File API recovery algorithms.</li>
+              <li>Migrated C++ applications seamlessly from 32-bit to 64-bit across Windows XP through Windows 11, cutting support tickets by 20%.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card" style="margin-top: 22px;">
+          <h3 style="margin-bottom: 14px;">Education & Certifications</h3>
+          <div class="edu-grid" style="margin-top: 0;">
+            <div class="edu-item">
+              <strong>Master of Computer Applications (MCA)</strong>
+              <span>Computer Science • Annamalai University, Bengaluru (2007–2009)</span>
+            </div>
+            <div class="edu-item">
+              <strong>Bachelor of Science (B.Sc.)</strong>
+              <span>Computer Science • Veerashaiva Samaji H.C.M.S.K. Degree College, Raichur (2007)</span>
+            </div>
+            <div class="edu-item">
+              <strong>GenAI & Prompt Engineering</strong>
+              <span>How LLMs Work • Prompt Engineering with ChatGPT • AI for Writing & Communicating</span>
+            </div>
+            <div class="edu-item">
+              <strong>C++ Design Patterns & Cloud</strong>
+              <span>Creational & Structural Patterns • Microsoft Azure Fundamentals • Python for Beginners</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How We Work -->
+    <section class="section" id="process" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">How We Work</span>
+          <h2 class="section-title">No upfront guesswork — talk first, pay only after agreement</h2>
+          <p>Every custom project follows a clear 4-step process so expectations, scope, and timeline are aligned before any money changes hands.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="card step-card">
+            <span class="step-num">STEP 01</span>
+            <h3>Intro & Inquiry</h3>
+            <p style="margin-bottom: 0; font-size: 0.9rem;">Send a quick message via Email or WhatsApp sharing your goal, existing app/site, or bug details.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num">STEP 02</span>
+            <h3>Scope & Quote</h3>
+            <p style="margin-bottom: 0; font-size: 0.9rem;">We jump on a free 20-min alignment call (or chat) and agree on exact deliverables, timeline, and price.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num">STEP 03</span>
+            <h3>Private Invoice</h3>
+            <p style="margin-bottom: 0; font-size: 0.9rem;">Once finalized, I send a private payment link (UPI, Razorpay, Stripe, PayPal) — or order via Fiverr escrow.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num">STEP 04</span>
+            <h3>Build & Deliver</h3>
+            <p style="margin-bottom: 0; font-size: 0.9rem;">Regular progress demos, clean tested code, setup documentation, and post-delivery support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Services & Reference Pricing</span>
+          <h2 class="section-title">Clear packages for AI & systems engineering</h2>
+          <p>Reference pricing is aligned across my website and Fiverr. Click any package to pre-fill your inquiry below — payment links are only shared after we finalize scope.</p>
+        </div>
+
+        <div class="service-track-tabs" role="tablist" aria-label="Service tracks">
+          <button type="button" class="track-tab active" data-track="ai">🤖 AI Websites, Chatbots & Agents</button>
+          <button type="button" class="track-tab" data-track="systems">⚙️ C++ / Windows & Data Recovery</button>
+        </div>
+
+        <!-- Track 1: Fiverr-Aligned AI Services -->
+        <div class="services-panel active" id="track-ai">
+          <div class="services-grid">
+            <div class="card card-hover service-card">
+              <div class="service-icon">⚡</div>
+              <div class="price-meta">Basic • ~2-Day Delivery</div>
+              <h3>AI Fix / Chatbot / Booking Agent</h3>
+              <p>Fix broken AI app/website bugs, migrate OpenAI to Gemini, OR configure 1 Gemini chatbot / scheduling agent on your site.</p>
+              <div class="service-price">₹9,500 <span>starting (~$110)</span></div>
+              <ul class="service-features">
+                <li>Bug fixes & API key security</li>
+                <li>1 Chatbot or Booking Agent setup</li>
+                <li>Calendar / WhatsApp inquiry flow</li>
+              </ul>
+              <button class="btn btn-outline btn-block inquire-service" data-service="AI Basic: Bug Fix / Chatbot / Booking Agent (~₹9,500 / $110)">
+                Request Quote
+              </button>
+            </div>
+
+            <div class="card card-hover service-card featured">
+              <div class="service-icon">🤖</div>
+              <div class="price-meta">Standard • ~7-Day Delivery • Most Popular</div>
+              <h3>AI Website or Mobile App MVP</h3>
+              <p>Custom responsive AI Website (Next.js / React) OR Mobile App (Flutter / React Native) with Gemini chatbot, booking agent, or RAG.</p>
+              <div class="service-price">₹32,000 <span>starting (~$375)</span></div>
+              <ul class="service-features">
+                <li>Mobile-first AI website or app</li>
+                <li>Embedded Chatbot & Booking Agent</li>
+                <li>Chat with PDFs/data (RAG) or Vision</li>
+                <li>Setup & handover documentation</li>
+              </ul>
+              <button class="btn btn-primary btn-block inquire-service" data-service="AI Standard: Website or Mobile App MVP (~₹32,000 / $375)">
+                Discuss This Package
+              </button>
+            </div>
+
+            <div class="card card-hover service-card">
+              <div class="service-icon">🚀</div>
+              <div class="price-meta">Premium • ~14-Day Delivery</div>
+              <h3>Full AI Website + App + Agents</h3>
+              <p>Complete AI Website + Mobile App with multi-step booking/support agents, n8n / WhatsApp / Calendar automation, and Vision/Voice AI.</p>
+              <div class="service-price">₹72,000 <span>starting (~$850)</span></div>
+              <ul class="service-features">
+                <li>Website + mobile app ecosystem</li>
+                <li>Multi-step n8n & Calendar agents</li>
+                <li>Voice, Vision & RAG workflows</li>
+                <li>Deployment & launch support</li>
+              </ul>
+              <button class="btn btn-outline btn-block inquire-service" data-service="AI Premium: Website + App + Agents (~₹72,000 / $850)">
+                Request Quote
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track 2: C++ / Windows Systems Services -->
+        <div class="services-panel" id="track-systems">
+          <div class="services-grid">
+            <div class="card card-hover service-card">
+              <div class="service-icon">💡</div>
+              <div class="price-meta">Consultation • 60 Minutes</div>
+              <h3>C++ / Windows Consulting</h3>
+              <p>60-minute focused session for architecture reviews, memory/crash dump (<code>.DMP</code>) debugging, or Win32 API troubleshooting.</p>
+              <div class="service-price">₹2,000 <span>/ session (~$25)</span></div>
+              <ul class="service-features">
+                <li>1-on-1 code & design review</li>
+                <li>Crash & bottleneck diagnosis</li>
+                <li>Actionable technical checklist</li>
+              </ul>
+              <button class="btn btn-outline btn-block inquire-service" data-service="C++ / Windows Consultation (₹2,000 / $25)">
+                Book Intro / Session
+              </button>
+            </div>
+
+            <div class="card card-hover service-card featured">
+              <div class="service-icon">⚙️</div>
+              <div class="price-meta">Custom Build • Milestone-Based</div>
+              <h3>Custom C++ / DLL & Desktop Tool</h3>
+              <p>End-to-end development of Windows utilities, SQLite/C++ DLLs, C#/C++ interop layers, or legacy codebase modernization.</p>
+              <div class="service-price">₹15,000 <span>starting (~$180)</span></div>
+              <ul class="service-features">
+                <li>Clean SOLID / Design Pattern code</li>
+                <li>x86 & x64 Windows compatibility</li>
+                <li>InnoSetup installer & updates</li>
+                <li>Clear milestone delivery</li>
+              </ul>
+              <button class="btn btn-primary btn-block inquire-service" data-service="Custom C++ / Windows / DLL Tool (from ₹15,000 / $180)">
+                Discuss Project
+              </button>
+            </div>
+
+            <div class="card card-hover service-card">
+              <div class="service-icon">🛠️</div>
+              <div class="price-meta">Maintenance & Debugging</div>
+              <h3>Remote Debug & Business Support</h3>
+              <p>Targeted bug fixing, Visual Studio remote debugging, Office COM automation, or ongoing desktop software maintenance.</p>
+              <div class="service-price">₹5,000 <span>starting (~$60)</span></div>
+              <ul class="service-features">
+                <li>Secure OpenVPN + VS remote debug</li>
+                <li>Win XP → Win 11 migration fixes</li>
+                <li>File/disk I/O & performance tuning</li>
+              </ul>
+              <button class="btn btn-outline btn-block inquire-service" data-service="Remote Debugging / Business Support (~₹5,000 / $60)">
+                Request Quote
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio / Shipped Products -->
+    <section class="section" id="work" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Shipped Products</span>
+          <h2 class="section-title">Selected projects & contributions</h2>
+          <p>Commercial desktop products and core engineering systems built and shipped to users worldwide.</p>
+        </div>
+
+        <div class="filter-row" id="workFilters">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="ai" type="button">AI & Chatbots</button>
+          <button class="filter-btn" data-filter="recovery" type="button">Data Recovery</button>
+          <button class="filter-btn" data-filter="repair" type="button">File Repair</button>
+          <button class="filter-btn" data-filter="utility" type="button">Security & Utilities</button>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <article class="card card-hover work-card" data-category="ai">
+            <div class="work-thumb has-img">
+              <img src="fiverr_ai_websites_chatbots_mahendran.jpg" alt="AI Websites, Chatbots & Booking Agents powered by Gemini AI" />
+            </div>
+            <div class="work-body">
+              <div class="work-tag">AI & Chatbots • Fiverr Gig</div>
+              <h3>AI Websites, Chatbots & Booking Agents</h3>
+              <p>Gemini AI-powered business websites, mobile apps, RAG assistants, scheduling agents, and bug-fixing services.</p>
+              <div class="work-meta"><span>Gemini AI</span><span>Next.js</span><span>Flutter</span><span>n8n</span></div>
+              <a id="workFiverrLink" href="https://www.fiverr.com/yourhandle" target="_blank" rel="noopener noreferrer" class="work-action">View Fiverr Gig →</a>
+            </div>
+          </article>
+
+          <article class="card card-hover work-card" data-category="ai">
+            <div class="work-thumb" style="background: linear-gradient(135deg, #0ea5e9, #4f46e5);">
+              Live AI Booking Bot Demo
+            </div>
+            <div class="work-body">
+              <div class="work-tag">Interactive Demo</div>
+              <h3>AI Appointment & Support Chatbot</h3>
+              <p>Try a working client-side booking chatbot supporting clinic, consulting, and salon presets with instant slot confirmation.</p>
+              <div class="work-meta"><span>Live Demo</span><span>Booking Flow</span><span>FAQ Bot</span></div>
+              <a href="demo-booking-bot.html" class="work-action">Launch Live Demo →</a>
+            </div>
+          </article>
+          <article class="card card-hover work-card" data-category="recovery">
+            <div class="work-thumb" style="background: linear-gradient(135deg, #4f46e5, #6366f1);">
+              Remo Recover Windows v4–v6
+            </div>
+            <div class="work-body">
+              <div class="work-tag">Data Recovery</div>
+              <h3>Core DLL Migration & File Scanners</h3>
+              <p>Migrated MFC core logic (Scan, Preview, Save) to C++ DLLs with C#/XAML interop. Fixed FAT16/FAT32/NTFS/exFAT issues and researched audio/video signatures using WinHex.</p>
+              <div class="work-meta"><span>C++</span><span>C# Interop</span><span>SQLite</span><span>Win32</span></div>
+            </div>
+          </article>
+
+          <article class="card card-hover work-card" data-category="repair">
+            <div class="work-thumb" style="background: linear-gradient(135deg, #059669, #0d9488);">
+              Outlook PST / OST Suite
+            </div>
+            <div class="work-body">
+              <div class="work-tag">File Repair</div>
+              <h3>Repair, Backup & OST-to-PST</h3>
+              <p>Enhanced PST data integrity checks, implemented multithreaded scanning, and upgraded support across Windows Vista–11 and Office 97–365.</p>
+              <div class="work-meta"><span>C++</span><span>MAPI</span><span>COM</span><span>Multithreading</span></div>
+            </div>
+          </article>
+
+          <article class="card card-hover work-card" data-category="utility">
+            <div class="work-thumb" style="background: linear-gradient(135deg, #0f172a, #334155);">
+              File Eraser & Drive Wipe
+            </div>
+            <div class="work-body">
+              <div class="work-tag">Security & Utilities</div>
+              <h3>Compliance-Grade Data Erasure</h3>
+              <p>Implemented nine standard secure wiping algorithms for permanent file and full-drive erasure with performance tuning for large storage media.</p>
+              <div class="work-meta"><span>C++</span><span>Disk I/O</span><span>Win32 API</span></div>
+            </div>
+          </article>
+
+          <article class="card card-hover work-card" data-category="repair">
+            <div class="work-thumb" style="background: linear-gradient(135deg, #7c3aed, #a855f7);">
+              Word, PPT & PSD Repair
+            </div>
+            <div class="work-body">
+              <div class="work-tag">File Repair</div>
+              <h3>Binary Format Reverse Engineering</h3>
+              <p>Researched [MS-DOC], [MS-PPT], and Photoshop file specifications and built core repair logic with MS Office OLE/COM automation.</p>
+              <div class="work-meta"><span>OLE / COM</span><span>Binary Formats</span><span>C++</span></div>
+            </div>
+          </article>
+
+          <article class="card card-hover work-card" data-category="repair">
+            <div class="work-thumb" style="background: linear-gradient(135deg, #0284c7, #2563eb);">
+              AVI, MOV & Video Repair
+            </div>
+            <div class="work-body">
+              <div class="work-tag">File Repair</div>
+              <h3>Media Stream & Sync Repair</h3>
+              <p>Led engineering team and QA coordination to fix corrupted frames and audio-video synchronization across MP4, MOV, and AVI formats.</p>
+              <div class="work-meta"><span>Team Lead</span><span>C++</span><span>Media R&D</span></div>
+            </div>
+          </article>
+
+          <article class="card card-hover work-card" data-category="utility">
+            <div class="work-thumb" style="background: linear-gradient(135deg, #b45309, #d97706);">
+              Remo ONE PRIME & Defrag
+            </div>
+            <div class="work-body">
+              <div class="work-tag">Security & Utilities</div>
+              <h3>Activation Engine & Disk Defrag</h3>
+              <p>Built x86/x64 activation console app (BOOST JSON/XML + SQLite CRUD DLL) and disk defragmentation using Windows Storage APIs.</p>
+              <div class="work-meta"><span>BOOST</span><span>SQLite</span><span>WMI</span><span>InnoSetup</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support Free Utilities & Extensions (Buy Me a Coffee) -->
+    <section class="section pay-section" id="support">
+      <div class="container">
+        <div class="support-card">
+          <div>
+            <span class="section-kicker" style="margin-bottom: 12px;">Support My Work</span>
+            <h2 class="section-title" style="margin-bottom: 12px;">Enjoy my free utilities, browser extensions & tools?</h2>
+            <p style="margin-bottom: 14px;">
+              Alongside client projects, I build practical free utilities, desktop helpers, and browser extensions. If any of them saved you time, a small coffee goes directly toward hosting, testing, and shipping more useful tools!
+            </p>
+            <div class="pill-list">
+              <span class="pill">🧰 Free Utilities</span>
+              <span class="pill">🧩 Browser Extensions</span>
+              <span class="pill">🎮 Indie Web Games</span>
+              <span class="pill">📖 Technical Guides</span>
+            </div>
+          </div>
+
+          <div class="support-actions">
+            <a id="bmcSupportBtn" href="https://buymeacoffee.com/yourhandle" target="_blank" rel="noopener noreferrer" class="btn btn-coffee btn-block">
+              ☕ Buy Me a Coffee
+            </a>
+            <a id="supportFiverrBtn" href="https://www.fiverr.com/yourhandle" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">
+              🟢 Hire Me on Fiverr (Escrow)
+            </a>
+            <p class="invoice-note">
+              Existing client with an approved quote or invoice?<br />
+              <a href="pay.html">Open Client Payment Portal →</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Contact</span>
+          <h2 class="section-title">Let's work together</h2>
+          <p>Reach out for C++ / Windows engineering, data recovery consulting, remote debugging, or business services. Sending the form opens your Email or WhatsApp pre-filled.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <a class="contact-item" id="contactEmailCard" href="#">
+              <div class="contact-icon">✉️</div>
+              <div>
+                <small>Email</small>
+                <strong id="contactEmailText">mahendranj.mca@gmail.com</strong>
+              </div>
+            </a>
+
+            <a class="contact-item" id="contactWhatsappCard" href="#" target="_blank" rel="noopener noreferrer">
+              <div class="contact-icon">💬</div>
+              <div>
+                <small>WhatsApp / Phone</small>
+                <strong id="contactPhoneText">+91 90365 60232</strong>
+              </div>
+            </a>
+
+            <a class="contact-item" href="https://www.linkedin.com/in/mahendran-j" target="_blank" rel="noopener noreferrer">
+              <div class="contact-icon">in</div>
+              <div>
+                <small>LinkedIn</small>
+                <strong>linkedin.com/in/mahendran-j</strong>
+              </div>
+            </a>
+
+            <div class="contact-item">
+              <div class="contact-icon">🕒</div>
+              <div>
+                <small>Location & Timezone</small>
+                <strong>Bengaluru, India • IST (UTC+5:30)</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="contactForm">
+              <div class="form-group">
+                <label class="form-label" for="senderService">Service / Topic</label>
+                <select class="form-control" id="senderService">
+                  <option value="General Inquiry / Free Intro Call">General Inquiry / Free Intro Call</option>
+                  <option value="AI Basic: Bug Fix / Chatbot / Booking Agent (~₹9,500 / $110)">AI Basic: Bug Fix / Chatbot / Booking Agent (~₹9,500 / $110)</option>
+                  <option value="AI Standard: Website or Mobile App MVP (~₹32,000 / $375)">AI Standard: Website or Mobile App MVP (~₹32,000 / $375)</option>
+                  <option value="AI Premium: Website + App + Agents (~₹72,000 / $850)">AI Premium: Website + App + Agents (~₹72,000 / $850)</option>
+                  <option value="C++ / Windows Consultation (₹2,000 / $25)">C++ / Windows Consultation (₹2,000 / $25)</option>
+                  <option value="Custom C++ / Windows / DLL Tool (from ₹15,000 / $180)">Custom C++ / Windows / DLL Tool (from ₹15,000 / $180)</option>
+                  <option value="Remote Debugging / Business Support (~₹5,000 / $60)">Remote Debugging / Business Support (~₹5,000 / $60)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="senderName">Name</label>
+                <input class="form-control" id="senderName" type="text" required placeholder="Your name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="senderEmail">Email</label>
+                <input class="form-control" id="senderEmail" type="email" required placeholder="you@company.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="senderMessage">How can I help?</label>
+                <textarea class="form-control" id="senderMessage" rows="4" required placeholder="Tell me about your goal, timeline, or bug — no payment needed to start a conversation..."></textarea>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="submit" class="btn btn-primary">Send via Email</button>
+                <button type="button" id="sendViaWhatsapp" class="btn btn-accent">Send via WhatsApp</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div id="footerCopy">© 2026 Mahendran J. All rights reserved.</div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="#process">How We Work</a>
+        <a href="#services">Services</a>
+        <a href="#support">Support</a>
+        <a href="#contact">Contact</a>
+        <a href="pay.html">Client Payments</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       EASY CONFIGURATION — UPDATE YOUR PAYMENT LINKS BELOW
+       ============================================================ */
+    const CONFIG = {
+      showSetupBanner: true, // Set to false after adding your real payment links
+
+      // Profile Info (populated from your resume + Fiverr gig)
+      name: "Mahendran J",
+      initials: "MJ",
+      avatarUrl: "", // Optional: add "./photo.jpg" or an image URL
+      role: "Sr. Lead Software Engineer • C++ & Gemini AI Consultant",
+      availability: "Available for C++ / Windows & AI chatbot / website projects",
+      location: "Bengaluru, Karnataka, India",
+      bio: "Sr. Lead Software Engineer with 16+ years building reliable C++/Win32 data recovery systems — and now helping businesses launch fast AI websites, mobile apps, 24/7 chatbots, and scheduling agents.",
+
+      // Contact Details (populated from your resume)
+      email: "mahendranj.mca@gmail.com",
+      whatsappNumber: "919036560232",
+      phoneDisplay: "+91 90365 60232",
+
+      // Payment Links & IDs — update pay.html for invoice links
+      buyMeACoffeeUrl: "https://buymeacoffee.com/yourhandle",
+      fiverrGigUrl: "https://www.fiverr.com/yourhandle",
+
+      // Social Links
+      socials: [
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/mahendran-j" },
+        { label: "Fiverr", url: "https://www.fiverr.com/yourhandle" },
+        { label: "Email", url: "mailto:mahendranj.mca@gmail.com" },
+        { label: "WhatsApp", url: "https://wa.me/919036560232" }
+      ]
+    };
+
+    /* ============================================================
+       STATE & HELPERS
+       ============================================================ */
+    const state = {
+      currency: "INR",
+      amount: 2000
+    };
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => document.querySelectorAll(sel);
+
+    function showToast(msg) {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function copyText(text, successMsg = "Copied to clipboard!") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast(successMsg);
+    }
+
+    /* ============================================================
+       POPULATE PROFILE FROM CONFIG
+       ============================================================ */
+    function initProfile() {
+      if (!CONFIG.showSetupBanner) $("#setupBanner").style.display = "none";
+      $("#dismissBanner").addEventListener("click", () => {
+        $("#setupBanner").style.display = "none";
+      });
+
+      document.title = `${CONFIG.name} — ${CONFIG.role}`;
+      $("#brandName").textContent = CONFIG.name;
+      $("#brandMark").textContent = CONFIG.initials;
+      $("#profileCardName").textContent = CONFIG.name;
+      $("#profileCardRole").textContent = CONFIG.role;
+      $("#availabilityText").textContent = CONFIG.availability;
+      $("#profileLocation").textContent = CONFIG.location;
+      $("#heroBio").textContent = CONFIG.bio;
+      $("#footerCopy").textContent = `© ${new Date().getFullYear()} ${CONFIG.name}. All rights reserved.`;
+      if ($("#heroFiverrBtn")) $("#heroFiverrBtn").href = CONFIG.fiverrGigUrl;
+      if ($("#workFiverrLink")) $("#workFiverrLink").href = CONFIG.fiverrGigUrl;
+      if ($("#supportFiverrBtn")) $("#supportFiverrBtn").href = CONFIG.fiverrGigUrl;
+      if ($("#bmcSupportBtn")) $("#bmcSupportBtn").href = CONFIG.buyMeACoffeeUrl;
+
+      if (CONFIG.avatarUrl) {
+        const img = document.createElement("img");
+        img.src = CONFIG.avatarUrl;
+        img.alt = CONFIG.name;
+        $("#avatarWrap").textContent = "";
+        $("#avatarWrap").appendChild(img);
+      } else {
+        $("#avatarWrap").textContent = CONFIG.initials;
+      }
+
+      const socialWrap = $("#socialLinks");
+      socialWrap.innerHTML = "";
+      CONFIG.socials.forEach((s) => {
+        const a = document.createElement("a");
+        a.className = "social-chip";
+        a.href = s.url;
+        if (s.url.startsWith("http")) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        a.textContent = s.label;
+        socialWrap.appendChild(a);
+      });
+
+      $("#contactEmailText").textContent = CONFIG.email;
+      $("#contactEmailCard").href = `mailto:${CONFIG.email}`;
+      $("#contactPhoneText").textContent = CONFIG.phoneDisplay;
+      $("#contactWhatsappCard").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent("Hi " + CONFIG.name + ", I'd like to discuss a project or consultation.")}`;
+    }
+
+    /* ============================================================
+       SERVICE TRACKS & INQUIRY PRE-FILL
+       ============================================================ */
+    function initServiceTracks() {
+      $$(".track-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          $$(".track-tab").forEach((t) => t.classList.remove("active"));
+          $$(".services-panel").forEach((p) => p.classList.remove("active"));
+          tab.classList.add("active");
+          $(`#track-${tab.dataset.track}`).classList.add("active");
+        });
+      });
+
+      $$(".inquire-service").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const select = $("#senderService");
+          if (select) select.value = btn.dataset.service;
+          $("#contact").scrollIntoView({ behavior: "smooth" });
+          showToast(`Selected: ${btn.dataset.service.split(" (")[0]}`);
+        });
+      });
+    }
+
+    /* ============================================================
+       PORTFOLIO FILTER, CONTACT FORM, THEME & NAV
+       ============================================================ */
+    function initUI() {
+      const root = document.documentElement;
+      const saved = localStorage.getItem("profile-theme");
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        root.setAttribute("data-theme", "dark");
+        $("#themeIcon").textContent = "☀️";
+      }
+      $("#themeToggle").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        $("#themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("profile-theme", next);
+      });
+
+      $("#menuToggle").addEventListener("click", () => {
+        $("#navLinks").classList.toggle("open");
+      });
+      $$("#navLinks a").forEach((a) => a.addEventListener("click", () => $("#navLinks").classList.remove("open")));
+
+      $$("#workFilters .filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $$("#workFilters .filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.dataset.filter;
+          $$("#workGrid .work-card").forEach((card) => {
+            card.style.display = filter === "all" || card.dataset.category === filter ? "flex" : "none";
+          });
+        });
+      });
+
+      $("#contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const service = $("#senderService").value;
+        const name = $("#senderName").value.trim();
+        const email = $("#senderEmail").value.trim();
+        const msg = $("#senderMessage").value.trim();
+        const subject = `Inquiry: ${service} — ${name}`;
+        const body = `Name: ${name}\nEmail: ${email}\nService / Topic: ${service}\n\nMessage:\n${msg}`;
+        window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showToast("Opening your email client...");
+      });
+
+      $("#sendViaWhatsapp").addEventListener("click", () => {
+        const service = $("#senderService").value;
+        const name = $("#senderName").value.trim() || "Client";
+        const email = $("#senderEmail").value.trim();
+        const msg = $("#senderMessage").value.trim() || "I'd like to discuss a project.";
+        const text = `Hi ${CONFIG.name}, I'm ${name}${email ? " (" + email + ")" : ""}.\nTopic: ${service}\n\n${msg}`;
+        window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      });
+    }
+
+    initProfile();
+    initServiceTracks();
+    initUI();
+  </script>
+</body>
+</html>

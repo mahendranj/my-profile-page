@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live AI Booking & Support Chatbot Demo — by Mahendran J.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #10b981;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(99, 102, 241, 0.2), transparent 45%),
+        radial-gradient(ellipse at 85% 100%, rgba(16, 185, 129, 0.16), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 10px;
+    }
+    .back-link:hover { color: var(--text); border-color: var(--primary); }
+
+    main {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .sidebar, .chat-shell {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 20px 45px -16px rgba(0, 0, 0, 0.6);
+    }
+    .sidebar { padding: 22px; }
+    .sidebar h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      margin: 0 0 8px;
+    }
+    .sidebar p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+    .preset-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .preset-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.16);
+    }
+    .preset-btn small { color: var(--muted); font-weight: 500; }
+
+    .cta-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .cta-box a {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .chat-shell {
+      display: flex;
+      flex-direction: column;
+      height: 580px;
+      overflow: hidden;
+    }
+    .chat-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(30, 41, 59, 0.55);
+    }
+    .bot-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .bot-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #22d3ee);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+    .bot-status {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .reset-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .reset-btn:hover { color: var(--text); border-color: var(--cyan); }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 12px 15px;
+      border-radius: 16px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.confirm {
+      align-self: flex-start;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #ecfdf5;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .chip {
+      border: 1px solid rgba(99, 102, 241, 0.55);
+      background: rgba(99, 102, 241, 0.14);
+      color: #e0e7ff;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .chip:hover { background: var(--primary); color: #fff; transform: translateY(-1px); }
+
+    .chat-input-bar {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      background: rgba(30, 41, 59, 0.4);
+    }
+    .chat-input-bar input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      font-size: 0.92rem;
+    }
+    .chat-input-bar input:focus { border-color: var(--primary); }
+    .send-btn {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .send-btn:hover { background: var(--primary-hover); }
+
+    @media (max-width: 820px) {
+      main { grid-template-columns: 1fr; }
+      .chat-shell { height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>🤖 AI Booking & Support Agent Demo</span>
+      <span class="badge">POWERED BY GEMINI AI</span>
+    </div>
+    <a class="back-link" href="index.html">← Back to Mahendran J.</a>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <h2>Interactive Showcase</h2>
+      <p>Switch business templates to preview how an AI chatbot & booking agent handles customer questions, captures leads, and schedules appointments 24/7.</p>
+
+      <div class="preset-label">Choose Demo Business</div>
+      <button class="preset-btn active" data-preset="consulting" type="button">
+        <span>💼 Tech Consulting</span>
+        <small>Mahendran J.</small>
+      </button>
+      <button class="preset-btn" data-preset="clinic" type="button">
+        <span>🦷 Dental Clinic</span>
+        <small>SmileCare</small>
+      </button>
+      <button class="preset-btn" data-preset="salon" type="button">
+        <span>✂️ Salon & Spa</span>
+        <small>Aura Studio</small>
+      </button>
+
+      <div class="cta-box">
+        Want this exact booking agent connected to your website, Google Calendar, WhatsApp, or <code>n8n</code>?
+        <a href="index.html#pay">Order This Agent →</a>
+      </div>
+    </aside>
+
+    <section class="chat-shell" aria-label="Interactive chatbot demo">
+      <div class="chat-head">
+        <div class="bot-info">
+          <div class="bot-avatar" id="botAvatar">🤖</div>
+          <div>
+            <div style="font-weight: 700;" id="botName">Mahendran AI Assistant</div>
+            <div class="bot-status">● Online • Replies instantly</div>
+          </div>
+        </div>
+        <button class="reset-btn" id="resetBtn" type="button">Restart Chat</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <form class="chat-input-bar" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Type a message or ask about pricing, hours, booking..." autocomplete="off" />
+        <button class="send-btn" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const PRESETS = {
+      consulting: {
+        name: "Mahendran AI Assistant",
+        avatar: "💼",
+        greeting: "Hi! I'm Mahendran J.'s AI assistant. I can help you book a consultation, explore services (AI Websites, Chatbots, C++ / Windows), or answer quick questions.",
+        services: ["AI Chatbot / Booking Agent (₹9,500)", "AI Website / App MVP (₹32,000)", "C++ / Windows Consult (₹2,000)"],
+        slots: ["Tomorrow • 10:30 AM IST", "Tomorrow • 4:00 PM IST", "Thursday • 6:30 PM IST"],
+        faqPricing: "Pricing:\n• C++ / Windows Consult: ₹2,000 (~$25)\n• AI Fix / Chatbot / Booking Agent: ₹9,500 (~$110)\n• AI Website or Mobile App MVP: ₹32,000 (~$375)\n• Full AI Website + App + Agents: ₹72,000 (~$850)",
+        faqHours: "Available Mon–Sat, 9:30 AM – 8:00 PM IST (flexible overlap for US, UK & EU clients)."
+      },
+      clinic: {
+        name: "SmileCare Dental Bot",
+        avatar: "🦷",
+        greeting: "Welcome to SmileCare Dental! I can book your dental visit, check timings, or share treatment pricing.",
+        services: ["Dental Checkup & Cleaning (₹800)", "Teeth Whitening Consult (₹1,500)", "Emergency Tooth Pain Slot"],
+        slots: ["Tomorrow • 9:30 AM", "Tomorrow • 12:00 PM", "Friday • 5:15 PM"],
+        faqPricing: "Common visits:\n• Checkup & Cleaning: ₹800\n• Digital X-Ray: ₹500\n• Whitening Consult: ₹1,500",
+        faqHours: "Open Mon–Sat, 9:00 AM – 7:30 PM. Closed Sundays."
+      },
+      salon: {
+        name: "Aura Studio Assistant",
+        avatar: "✂️",
+        greeting: "Hey there! Welcome to Aura Studio. Ready to book a haircut, styling, or spa session?",
+        services: ["Haircut & Styling (₹700)", "Keratin / Hair Spa (₹2,200)", "Bridal / Event Makeup Consult"],
+        slots: ["Today • 5:30 PM", "Tomorrow • 11:00 AM", "Saturday • 2:00 PM"],
+        faqPricing: "Popular services:\n• Haircut & Styling: ₹700\n• Hair Spa: ₹2,200\n• Facial & Glow Package: ₹1,800",
+        faqHours: "Open Daily, 10:00 AM – 9:00 PM."
+      }
+    };
+
+    let currentPreset = "consulting";
+    let bookingStep = "idle";
+    let draft = { service: "", slot: "", customer: "" };
+
+    const msgsEl = document.getElementById("chatMessages");
+    const inputEl = document.getElementById("chatInput");
+
+    function addMsg(text, kind = "bot") {
+      const div = document.createElement("div");
+      div.className = `msg ${kind}`;
+      div.textContent = text;
+      msgsEl.appendChild(div);
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+    }
+
+    function addChips(labels, onClick) {
+      const row = document.createElement("div");
+      row.className = "chips";
+      labels.forEach((label) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = label;
+        btn.addEventListener("click", () => {
+          row.remove();
+          onClick(label);
+        });
+        row.appendChild(btn);
+      });
+      msgsEl.appendChild(row);
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+    }
+
+    function startChat() {
+      const p = PRESETS[currentPreset];
+      document.getElementById("botName").textContent = p.name;
+      document.getElementById("botAvatar").textContent = p.avatar;
+      msgsEl.innerHTML = "";
+      bookingStep = "idle";
+      draft = { service: "", slot: "", customer: "" };
+      addMsg(p.greeting, "bot");
+      showMainChips();
+    }
+
+    function showMainChips() {
+      addChips(["📅 Book an Appointment", "💰 View Pricing", "🕒 Working Hours"], handleQuick);
+    }
+
+    function handleQuick(label) {
+      addMsg(label, "user");
+      if (label.includes("Book")) {
+        beginBooking();
+      } else if (label.includes("Pricing")) {
+        addMsg(PRESETS[currentPreset].faqPricing, "bot");
+        addChips(["📅 Book an Appointment", "🕒 Working Hours"], handleQuick);
+      } else {
+        addMsg(PRESETS[currentPreset].faqHours, "bot");
+        addChips(["📅 Book an Appointment", "💰 View Pricing"], handleQuick);
+      }
+    }
+
+    function beginBooking() {
+      bookingStep = "service";
+      addMsg("Great! Which service would you like to book?", "bot");
+      addChips(PRESETS[currentPreset].services, (service) => {
+        draft.service = service;
+        addMsg(service, "user");
+        bookingStep = "slot";
+        addMsg("Perfect choice. Pick a convenient time slot:", "bot");
+        addChips(PRESETS[currentPreset].slots, (slot) => {
+          draft.slot = slot;
+          addMsg(slot, "user");
+          bookingStep = "name";
+          addMsg("Last step — type your name (or name + email) to confirm your booking:", "bot");
+          inputEl.focus();
+        });
+      });
+    }
+
+    function finishBooking(customerText) {
+      draft.customer = customerText;
+      bookingStep = "done";
+      const ref = "BK-" + Math.floor(1000 + Math.random() * 9000);
+      addMsg(
+        `✅ Booking Confirmed (Demo)\nRef: ${ref}\nService: ${draft.service}\nSlot: ${draft.slot}\nGuest: ${draft.customer}\n\nIn a live build, this automatically creates a Google Calendar event and sends a WhatsApp/Email confirmation.`,
+        "confirm"
+      );
+      addChips(["📅 Book Another Slot", "💰 View Pricing"], handleQuick);
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = inputEl.value.trim();
+      if (!text) return;
+      inputEl.value = "";
+      addMsg(text, "user");
+
+      if (bookingStep === "name") {
+        finishBooking(text);
+        return;
+      }
+
+      const lower = text.toLowerCase();
+      if (lower.includes("book") || lower.includes("schedule") || lower.includes("appoint")) {
+        beginBooking();
+      } else if (lower.includes("price") || lower.includes("cost") || lower.includes("fee") || lower.includes("rate")) {
+        addMsg(PRESETS[currentPreset].faqPricing, "bot");
+        showMainChips();
+      } else if (lower.includes("hour") || lower.includes("time") || lower.includes("open")) {
+        addMsg(PRESETS[currentPreset].faqHours, "bot");
+        showMainChips();
+      } else {
+        addMsg("Thanks for asking! In the live Gemini AI version, I answer from your business FAQs, PDFs, or knowledge base. Want to try booking a slot or checking pricing?", "bot");
+        showMainChips();
+      }
+    });
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentPreset = btn.dataset.preset;
+        startChat();
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", startChat);
+    startChat();
+  </script>
+</body>
+</html>
