@@ -1562,6 +1562,15 @@
           <button class="filter-btn" data-filter="recovery" type="button">Data Recovery</button>
           <button class="filter-btn" data-filter="repair" type="button">File Repair</button>
           <button class="filter-btn" data-filter="utility" type="button">Security & Utilities</button>
+          <button class="filter-btn" data-filter="opensource" type="button">Open Source</button>
+        </div>
+
+        <div class="card" id="workSnapshot" style="margin-bottom: 22px; padding: 18px 22px; display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+            <strong style="font-family: 'Space Grotesk', sans-serif; font-size: 0.96rem;">Live Portfolio Breakdown</strong>
+            <a href="ceo.html" style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Manage in CEO Page →</a>
+          </div>
+          <div id="snapshotBars" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;"></div>
         </div>
 
         <div class="work-grid" id="workGrid">
@@ -1790,6 +1799,7 @@
         <a href="#support">Support</a>
         <a href="#contact">Contact</a>
         <a href="pay.html">Client Payments</a>
+        <a href="ceo.html">CEO</a>
       </div>
     </div>
   </footer>
@@ -2000,9 +2010,87 @@
       });
     }
 
+    /* ============================================================
+       DYNAMIC PROJECTS FROM data/projects.json (CEO PAGE CONTROLLED)
+       ============================================================ */
+    async function loadDynamicProjects() {
+      const STORAGE_KEY = "mahendran_projects_override_v1";
+      let payload = null;
+      const local = localStorage.getItem(STORAGE_KEY);
+      if (local) {
+        try { payload = JSON.parse(local); } catch {}
+      }
+      if (!payload) {
+        try {
+          const res = await fetch(`data/projects.json?t=${Date.now()}`);
+          if (res.ok) payload = await res.json();
+        } catch {}
+      }
+      if (!payload || !Array.isArray(payload.projects)) return;
+
+      const visible = payload.projects
+        .filter((p) => p.visible !== false)
+        .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+      const grid = $("#workGrid");
+      grid.innerHTML = visible.map((p) => {
+        const thumbHtml = p.thumbType === "image" && p.thumb
+          ? `<div class="work-thumb has-img"><img src="${p.thumb}" alt="${p.title}" /></div>`
+          : `<div class="work-thumb" style="background: ${p.thumb || "linear-gradient(135deg, #4f46e5, #059669)"};">${p.thumbText || p.title}</div>`;
+        const linkHtml = p.link
+          ? `<a href="${p.link}" ${p.link.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""} class="work-action">${p.linkLabel || "View Project →"}</a>`
+          : "";
+        return `
+          <article class="card card-hover work-card" data-category="${p.category}">
+            ${thumbHtml}
+            <div class="work-body">
+              <div class="work-tag">${p.featured ? "★ " : ""}${p.tag || p.category}</div>
+              <h3>${p.title}</h3>
+              <p>${p.summary}</p>
+              <div class="work-meta">${(p.tech || []).map((t) => `<span>${t}</span>`).join("")}</div>
+              ${linkHtml}
+            </div>
+          </article>`;
+      }).join("");
+
+      // Build Live Portfolio Breakdown mini chart
+      const catNames = { ai: "AI & Chatbots", recovery: "Data Recovery", repair: "File Repair", utility: "Utilities", opensource: "Open Source" };
+      const catColors = { ai: "#6366f1", recovery: "#22d3ee", repair: "#10b981", utility: "#f59e0b", opensource: "#f43f5e" };
+      const total = visible.length || 1;
+      const snap = $("#workSnapshot");
+      const bars = $("#snapshotBars");
+      if (snap && bars) {
+        snap.style.display = "block";
+        bars.innerHTML = Object.keys(catNames).map((k) => {
+          const count = visible.filter((p) => p.category === k).length;
+          const pct = Math.round((count / total) * 100);
+          return `
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px;">
+                <span style="font-weight:600;">${catNames[k]}</span>
+                <span style="color:var(--text-soft);">${count} (${pct}%)</span>
+              </div>
+              <div style="height:8px;border-radius:999px;background:var(--bg-subtle);overflow:hidden;">
+                <div style="height:100%;width:${pct}%;background:${catColors[k]};border-radius:999px;transition:width 0.35s ease;"></div>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      // Re-apply active filter if selected
+      const activeBtn = document.querySelector("#workFilters .filter-btn.active");
+      if (activeBtn && activeBtn.dataset.filter !== "all") {
+        const f = activeBtn.dataset.filter;
+        $$("#workGrid .work-card").forEach((c) => {
+          c.style.display = c.dataset.category === f ? "flex" : "none";
+        });
+      }
+    }
+
     initProfile();
     initServiceTracks();
     initUI();
+    loadDynamicProjects();
   </script>
 </body>
 </html>

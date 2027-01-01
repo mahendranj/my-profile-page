@@ -1,0 +1,32 @@
+name: Daily Site & Link Health Check
+
+on:
+  schedule:
+    - cron: "30 2 * * *" # Daily at 08:00 AM IST
+  workflow_dispatch:
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check live GitHub Pages URLs
+        run: |
+          URLS=(
+            "https://mahendranj.github.io/my-profile-page/"
+            "https://mahendranj.github.io/my-profile-page/pay.html"
+            "https://mahendranj.github.io/my-profile-page/demo-booking-bot.html"
+            "https://mahendranj.github.io/my-profile-page/ceo.html"
+            "https://mahendranj.github.io/my-profile-page/data/projects.json"
+          )
+          FAILED=0
+          for url in "${URLS[@]}"; do
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 15 "$url")
+            echo "$CODE  $url"
+            if [ "$CODE" -ge 400 ] || [ "$CODE" -eq 000 ]; then
+              FAILED=1
+            fi
+          done
+          if [ "$FAILED" -ne 0 ]; then
+            echo "::error::One or more live pages failed health check!"
+            exit 1
+          fi

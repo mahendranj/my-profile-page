@@ -1,0 +1,19 @@
+name: Monthly Lighthouse Audit
+
+on:
+  schedule:
+    - cron: "0 4 1 * *" # 1st of every month at 09:30 AM IST
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Lighthouse audit
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://mahendranj.github.io/my-profile-page/
+            https://mahendranj.github.io/my-profile-page/ceo.html
+          uploadArtifacts: true
+          temporaryPublicStorage: false

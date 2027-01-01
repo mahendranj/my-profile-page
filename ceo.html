@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CEO Dashboard — Mahendran J</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #4f46e5;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --rose: #e11d48;
+      --cyan: #0891b2;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-full: 9999px;
+      --container: 1220px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #070d19;
+      --bg-elevated: #0f172a;
+      --bg-subtle: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --primary: #818cf8;
+      --primary-soft: rgba(129, 140, 248, 0.16);
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --rose: #fb7185;
+      --cyan: #22d3ee;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 16px 40px -14px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(99, 102, 241, 0.12), transparent 40%),
+        radial-gradient(ellipse at 88% 8%, rgba(16, 185, 129, 0.1), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    button, input, select, textarea { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.86); }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5, #059669);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-accent { background: var(--accent); color: #052e16; }
+    [data-theme="light"] .btn-accent { color: #fff; }
+    .btn-outline {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+    }
+
+    main { padding: 28px 0 64px; }
+
+    /* Hero Banner */
+    .dash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .dash-head h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 4px; }
+    .dash-head p { margin: 0; color: var(--text-muted); font-size: 0.94rem; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: var(--radius-full);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .kpi-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .kpi-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    .kpi-meta strong { color: var(--accent); }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1.15fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .chart-card h3 { font-size: 1rem; margin-bottom: 4px; }
+    .chart-sub { font-size: 0.8rem; color: var(--text-soft); margin-bottom: 14px; }
+    .chart-wrap { position: relative; height: 230px; }
+
+    /* Controls Bar */
+    .section-card { margin-bottom: 22px; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .input, .select {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--primary); }
+
+    /* Project Toggle List */
+    .project-list { display: grid; gap: 12px; }
+    .proj-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      transition: border-color 0.16s, opacity 0.16s;
+    }
+    .proj-row.hidden-proj { opacity: 0.62; }
+    .proj-row:hover { border-color: var(--primary); }
+    .proj-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .proj-title { font-weight: 700; font-size: 0.98rem; }
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .pill-live {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+    .pill-off {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: transparent;
+    }
+    .proj-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; }
+    .proj-tech { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tech-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+    }
+    .row-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border-strong);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.18s;
+    }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .star-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+      border-radius: 9px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .star-btn.active {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    /* Publish Panel */
+    .publish-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .form-full { grid-column: 1 / -1; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 80;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1080px) {
+      .charts-grid { grid-template-columns: 1fr 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .charts-grid, .publish-grid, .form-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .proj-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">MJ</div>
+        <div>
+          <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700;">Mahendran J — CEO Page</div>
+          <div class="brand-sub">Project Visibility & Work Analytics</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-outline btn-sm" id="addProjectBtn" type="button">+ Add Project</button>
+        <button class="btn btn-outline btn-sm" id="syncGithubBtn" type="button">↻ Import GitHub Repos</button>
+        <a href="index.html#work" class="btn btn-primary btn-sm">View Live Profile →</a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="dash-head">
+      <div>
+        <h1>Executive Portfolio Control Center</h1>
+        <p>Toggle which projects appear on your public profile page, star featured work, inspect analytics, and publish straight to GitHub Pages.</p>
+      </div>
+      <div class="status-pill" id="syncStatus">● Loaded from data/projects.json</div>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Live on Profile</div>
+        <div class="kpi-value" id="kpiLive">0</div>
+        <div class="kpi-meta"><strong id="kpiPct">0%</strong> of portfolio visible</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Hidden / Draft</div>
+        <div class="kpi-value" id="kpiHidden">0</div>
+        <div class="kpi-meta">Ready to enable anytime</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Featured Pinned</div>
+        <div class="kpi-value" id="kpiFeatured">0</div>
+        <div class="kpi-meta">Shown first on profile page</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Experience (Since 2008)</div>
+        <div class="kpi-value" id="kpiYears">18+</div>
+        <div class="kpi-meta">C++ / Win32 + Gemini AI</div>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-grid">
+      <div class="card chart-card">
+        <h3>Live Projects by Category</h3>
+        <div class="chart-sub">Updates immediately as you toggle switches</div>
+        <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+      </div>
+
+      <div class="card chart-card">
+        <h3>Visibility by Source</h3>
+        <div class="chart-sub">Commercial vs. GitHub vs. AI Demo</div>
+        <div class="chart-wrap"><canvas id="sourceChart"></canvas></div>
+      </div>
+
+      <div class="card chart-card">
+        <h3>Verified Career Impact (%)</h3>
+        <div class="chart-sub">From LinkedIn & Resume achievements</div>
+        <div class="chart-wrap"><canvas id="impactChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Project Manager -->
+    <section class="card section-card">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size: 1.25rem;">Projects Visibility Manager</h2>
+          <p style="margin: 2px 0 0; font-size: 0.84rem; color: var(--text-soft);">Changes preview instantly in this browser. Publish below to update everyone worldwide.</p>
+        </div>
+        <div class="toolbar-left">
+          <input class="input" id="searchInput" type="search" placeholder="Search projects or tech..." />
+          <select class="select" id="catFilter">
+            <option value="all">All Categories</option>
+            <option value="ai">AI & Chatbots</option>
+            <option value="recovery">Data Recovery</option>
+            <option value="repair">File Repair</option>
+            <option value="utility">Security & Utilities</option>
+            <option value="opensource">Open Source / Tools</option>
+          </select>
+          <select class="select" id="visFilter">
+            <option value="all">All Status</option>
+            <option value="live">Live Only</option>
+            <option value="hidden">Hidden Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="project-list" id="projectList"></div>
+    </section>
+
+    <!-- Publish / Save Panel -->
+    <section class="publish-grid">
+      <div class="card">
+        <h3 style="margin-bottom: 6px;">Save Locally / Download JSON</h3>
+        <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0 0 14px;">
+          Preview changes immediately on <code>index.html</code> in this browser, or download/copy <code>data/projects.json</code> to commit manually.
+        </p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-outline" id="downloadJsonBtn" type="button">⬇ Download projects.json</button>
+          <button class="btn btn-outline" id="copyJsonBtn" type="button">📋 Copy JSON</button>
+          <button class="btn btn-outline" id="resetLocalBtn" type="button">Reset Local Draft</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 6px;">1-Click Publish to GitHub Pages</h3>
+        <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0 0 12px;">
+          Optional: paste a fine-grained GitHub Token with <code>Contents: Read &amp; Write</code> for <code>mahendranj/my-profile-page</code>. Stored <strong>only</strong> in your browser.
+        </p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <input class="input" id="ghToken" type="password" placeholder="github_pat_... (stored locally)" style="flex: 1; min-width: 200px;" />
+          <button class="btn btn-accent" id="publishGithubBtn" type="button">🚀 Publish Live</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Project Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3>Add New Project</h3>
+        <button class="icon-btn" id="closeModalBtn" type="button">✕</button>
+      </div>
+      <form id="addProjectForm">
+        <div class="form-grid">
+          <div class="form-full">
+            <label class="kpi-label" style="display:block;">Project Title</label>
+            <input class="input" id="newTitle" required style="width:100%;" placeholder="e.g., Surround Sound Browser Extension" />
+          </div>
+          <div>
+            <label class="kpi-label" style="display:block;">Category</label>
+            <select class="select" id="newCategory" style="width:100%;">
+              <option value="utility">Security & Utilities</option>
+              <option value="ai">AI & Chatbots</option>
+              <option value="recovery">Data Recovery</option>
+              <option value="repair">File Repair</option>
+              <option value="opensource">Open Source / Tools</option>
+            </select>
+          </div>
+          <div>
+            <label class="kpi-label" style="display:block;">Year</label>
+            <input class="input" id="newYear" type="number" value="2027" style="width:100%;" />
+          </div>
+          <div class="form-full">
+            <label class="kpi-label" style="display:block;">Tech Stack (comma separated)</label>
+            <input class="input" id="newTech" style="width:100%;" placeholder="e.g., JavaScript, Chrome API, Web Audio" />
+          </div>
+          <div class="form-full">
+            <label class="kpi-label" style="display:block;">Summary</label>
+            <textarea class="input" id="newSummary" rows="3" required style="width:100%;" placeholder="Short description shown on your profile card..."></textarea>
+          </div>
+          <div class="form-full">
+            <label class="kpi-label" style="display:block;">Link URL (optional)</label>
+            <input class="input" id="newLink" type="url" style="width:100%;" placeholder="https://github.com/mahendranj/..." />
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;">
+          <button class="btn btn-outline" type="button" id="cancelModalBtn">Cancel</button>
+          <button class="btn btn-primary" type="submit">Add to Portfolio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "mahendran_projects_override_v1";
+    const TOKEN_KEY = "mahendran_ceo_gh_token";
+    const REPO_OWNER = "mahendranj";
+    const REPO_NAME = "my-profile-page";
+    const FILE_PATH = "data/projects.json";
+
+    const CAT_LABELS = {
+      ai: "AI & Chatbots",
+      recovery: "Data Recovery",
+      repair: "File Repair",
+      utility: "Security & Utilities",
+      opensource: "Open Source / Tools"
+    };
+
+    let data = {
+      updatedAt: new Date().toISOString(),
+      owner: "Mahendran J",
+      careerStartYear: 2008,
+      projects: []
+    };
+
+    let categoryChart, sourceChart, impactChart;
+    const $ = (s) => document.querySelector(s);
+
+    function showToast(msg) {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function saveLocal() {
+      data.updatedAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      $("#syncStatus").textContent = "● Unsaved local draft (live preview active)";
+    }
+
+    async function loadProjects() {
+      const local = localStorage.getItem(STORAGE_KEY);
+      if (local) {
+        try {
+          data = JSON.parse(local);
+          $("#syncStatus").textContent = "● Loaded local draft (previewing on index.html)";
+          renderAll();
+          return;
+        } catch {}
+      }
+      try {
+        const res = await fetch(`${FILE_PATH}?t=${Date.now()}`);
+        if (res.ok) {
+          data = await res.json();
+          $("#syncStatus").textContent = `● Synced with ${FILE_PATH}`;
+        }
+      } catch {
+        $("#syncStatus").textContent = "● Offline preview mode";
+      }
+      renderAll();
+    }
+
+    function updateKPIs() {
+      const total = data.projects.length;
+      const live = data.projects.filter((p) => p.visible).length;
+      const hidden = total - live;
+      const featured = data.projects.filter((p) => p.featured && p.visible).length;
+      const pct = total ? Math.round((live / total) * 100) : 0;
+      const yrs = new Date().getFullYear() - (data.careerStartYear || 2008);
+
+      $("#kpiLive").textContent = live;
+      $("#kpiHidden").textContent = hidden;
+      $("#kpiFeatured").textContent = featured;
+      $("#kpiPct").textContent = `${pct}%`;
+      $("#kpiYears").textContent = `${yrs}+`;
+    }
+
+    function renderCharts() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const textColor = isDark ? "#cbd5e1" : "#475569";
+      const gridColor = isDark ? "rgba(148, 163, 184, 0.14)" : "rgba(15, 23, 42, 0.08)";
+
+      const catKeys = Object.keys(CAT_LABELS);
+      const catCounts = catKeys.map((k) => data.projects.filter((p) => p.category === k && p.visible).length);
+
+      if (categoryChart) categoryChart.destroy();
+      categoryChart = new Chart($("#categoryChart"), {
+        type: "doughnut",
+        data: {
+          labels: catKeys.map((k) => CAT_LABELS[k]),
+          datasets: [{
+            data: catCounts,
+            backgroundColor: ["#6366f1", "#22d3ee", "#10b981", "#f59e0b", "#f43f5e"],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { color: textColor, boxWidth: 12, font: { size: 11 } } } },
+          cutout: "62%"
+        }
+      });
+
+      const sources = ["commercial", "demo", "github"];
+      const sourceLabels = ["Commercial", "AI Demo", "GitHub"];
+      const liveBySource = sources.map((s) => data.projects.filter((p) => (p.source || "commercial") === s && p.visible).length);
+      const hiddenBySource = sources.map((s) => data.projects.filter((p) => (p.source || "commercial") === s && !p.visible).length);
+
+      if (sourceChart) sourceChart.destroy();
+      sourceChart = new Chart($("#sourceChart"), {
+        type: "bar",
+        data: {
+          labels: sourceLabels,
+          datasets: [
+            { label: "Live", data: liveBySource, backgroundColor: "#10b981", borderRadius: 6 },
+            { label: "Hidden", data: hiddenBySource, backgroundColor: isDark ? "#334155" : "#cbd5e1", borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, ticks: { color: textColor }, grid: { display: false } },
+            y: { stacked: true, beginAtZero: true, ticks: { color: textColor, stepSize: 1 }, grid: { color: gridColor } }
+          },
+          plugins: { legend: { position: "bottom", labels: { color: textColor, boxWidth: 12 } } }
+        }
+      });
+
+      if (impactChart) impactChart.destroy();
+      impactChart = new Chart($("#impactChart"), {
+        type: "bar",
+        data: {
+          labels: ["On-Time Delivery", "Bug Fix Speed", "Dev Efficiency", "Client Bugs Cut", "Launch Speed", "Team Productivity"],
+          datasets: [{
+            label: "Impact (%)",
+            data: [95, 30, 30, 25, 20, 15],
+            backgroundColor: ["#6366f1", "#22d3ee", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899"],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { beginAtZero: true, max: 100, ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor, font: { size: 11 } }, grid: { display: false } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function renderList() {
+      const q = ($("#searchInput").value || "").toLowerCase();
+      const cat = $("#catFilter").value;
+      const vis = $("#visFilter").value;
+      const wrap = $("#projectList");
+      wrap.innerHTML = "";
+
+      const filtered = data.projects.filter((p) => {
+        if (cat !== "all" && p.category !== cat) return false;
+        if (vis === "live" && !p.visible) return false;
+        if (vis === "hidden" && p.visible) return false;
+        if (q) {
+          const hay = `${p.title} ${p.summary} ${(p.tech || []).join(" ")} ${p.tag}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        wrap.innerHTML = `<p style="color: var(--text-soft); margin: 8px 0;">No projects match your current filter.</p>`;
+        return;
+      }
+
+      filtered.forEach((p) => {
+        const row = document.createElement("div");
+        row.className = "proj-row" + (p.visible ? "" : " hidden-proj");
+        row.innerHTML = `
+          <div>
+            <div class="proj-title-line">
+              <span class="proj-title">${p.title}</span>
+              <span class="pill ${p.visible ? "pill-live" : "pill-off"}">${p.visible ? "● LIVE" : "○ HIDDEN"}</span>
+              <span class="pill">${CAT_LABELS[p.category] || p.category}</span>
+              <span class="pill">${p.source || "commercial"} • ${p.year || ""}</span>
+            </div>
+            <div class="proj-desc">${p.summary}</div>
+            <div class="proj-tech">${(p.tech || []).map((t) => `<span class="tech-tag">${t}</span>`).join("")}</div>
+          </div>
+          <div class="row-controls">
+            <button class="star-btn ${p.featured ? "active" : ""}" data-star="${p.id}" type="button" title="Pin to top of profile">
+              ${p.featured ? "★ Featured" : "☆ Feature"}
+            </button>
+            <label class="switch" title="${p.visible ? "Hide from profile" : "Show on profile"}">
+              <input type="checkbox" data-toggle="${p.id}" ${p.visible ? "checked" : ""} />
+              <span class="slider"></span>
+            </label>
+          </div>
+        `;
+        wrap.appendChild(row);
+      });
+
+      wrap.querySelectorAll("[data-toggle]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const proj = data.projects.find((x) => x.id === cb.dataset.toggle);
+          if (proj) {
+            proj.visible = cb.checked;
+            saveLocal();
+            renderAll();
+            showToast(`${proj.title} is now ${proj.visible ? "LIVE" : "HIDDEN"}`);
+          }
+        });
+      });
+
+      wrap.querySelectorAll("[data-star]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const proj = data.projects.find((x) => x.id === btn.dataset.star);
+          if (proj) {
+            proj.featured = !proj.featured;
+            saveLocal();
+            renderAll();
+          }
+        });
+      });
+    }
+
+    function renderAll() {
+      updateKPIs();
+      renderCharts();
+      renderList();
+    }
+
+    // Import public GitHub repos
+    $("#syncGithubBtn").addEventListener("click", async () => {
+      try {
+        showToast("Fetching public GitHub repos...");
+        const res = await fetch(`https://api.github.com/users/${REPO_OWNER}/repos?sort=updated&per_page=30`);
+        const repos = await res.json();
+        let added = 0;
+        repos.forEach((r) => {
+          if (r.name === REPO_OWNER || r.name === REPO_NAME || r.fork) return;
+          const id = `gh-${r.name.toLowerCase()}`;
+          if (!data.projects.some((p) => p.id === id)) {
+            data.projects.push({
+              id,
+              title: r.name.replace(/[-_]/g, " "),
+              category: "opensource",
+              tag: "GitHub • Open Source",
+              summary: r.description || "Public GitHub project by Mahendran J.",
+              tech: [r.language || "Code", `★ ${r.stargazers_count}`],
+              visible: false,
+              featured: false,
+              source: "github",
+              year: new Date(r.updated_at).getFullYear(),
+              thumbType: "gradient",
+              thumb: "linear-gradient(135deg, #0f172a, #4f46e5)",
+              thumbText: r.name,
+              link: r.html_url,
+              linkLabel: "View on GitHub →"
+            });
+            added++;
+          }
+        });
+        if (added) saveLocal();
+        renderAll();
+        showToast(added ? `Imported ${added} new GitHub repo(s) (hidden by default)` : "All public repos already listed!");
+      } catch {
+        showToast("Could not reach GitHub API.");
+      }
+    });
+
+    // Download / Copy / Reset
+    $("#downloadJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "projects.json";
+      a.click();
+      showToast("Downloaded projects.json");
+    });
+
+    $("#copyJsonBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(JSON.stringify(data, null, 2)).then(() => showToast("JSON copied to clipboard!"));
+    });
+
+    $("#resetLocalBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      loadProjects();
+      showToast("Reset to repository data/projects.json");
+    });
+
+    // Direct GitHub Publish
+    const savedTok = localStorage.getItem(TOKEN_KEY);
+    if (savedTok) $("#ghToken").value = savedTok;
+
+    $("#publishGithubBtn").addEventListener("click", async () => {
+      const token = $("#ghToken").value.trim();
+      if (!token) return showToast("Paste a GitHub token with Contents write access.");
+      localStorage.setItem(TOKEN_KEY, token);
+      try {
+        showToast("Publishing data/projects.json to GitHub...");
+        const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`;
+        const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
+        const existing = getRes.ok ? await getRes.json() : null;
+        const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2) + "\n")));
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: "chore: update project visibility via CEO Page",
+            content: contentB64,
+            sha: existing ? existing.sha : undefined
+          })
+        });
+        if (!putRes.ok) throw new Error("Publish failed");
+        localStorage.removeItem(STORAGE_KEY);
+        $("#syncStatus").textContent = "● Published! GitHub Pages rebuilds in ~60s";
+        showToast("Published to GitHub! Live site updates in ~1 minute.");
+      } catch {
+        showToast("Publish failed — check token permissions (Contents: Read & Write).");
+      }
+    });
+
+    // Add Project Modal
+    const modal = $("#addModal");
+    $("#addProjectBtn").addEventListener("click", () => modal.classList.add("open"));
+    $("#closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    $("#cancelModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+
+    $("#addProjectForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = $("#newTitle").value.trim();
+      const cat = $("#newCategory").value;
+      const tech = $("#newTech").value.split(",").map((s) => s.trim()).filter(Boolean);
+      const link = $("#newLink").value.trim();
+      data.projects.unshift({
+        id: "custom-" + Date.now(),
+        title,
+        category: cat,
+        tag: CAT_LABELS[cat] || "Project",
+        summary: $("#newSummary").value.trim(),
+        tech: tech.length ? tech : ["Project"],
+        visible: true,
+        featured: false,
+        source: link.includes("github.com") ? "github" : "commercial",
+        year: Number($("#newYear").value) || new Date().getFullYear(),
+        thumbType: "gradient",
+        thumb: "linear-gradient(135deg, #4f46e5, #059669)",
+        thumbText: title,
+        link,
+        linkLabel: link ? "View Project →" : ""
+      });
+      saveLocal();
+      renderAll();
+      e.target.reset();
+      modal.classList.remove("open");
+      showToast(`Added "${title}" (Live)`);
+    });
+
+    ["#searchInput", "#catFilter", "#visFilter"].forEach((s) => $(s).addEventListener("input", renderList));
+
+    // Theme toggle
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("profile-theme");
+    if (savedTheme === "light") { root.setAttribute("data-theme", "light"); $("#themeToggle").textContent = "🌙"; }
+    $("#themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      $("#themeToggle").textContent = next === "dark" ? "☀️" : "🌙";
+      localStorage.setItem("profile-theme", next);
+      renderCharts();
+    });
+
+    loadProjects();
+  </script>
+</body>
+</html>

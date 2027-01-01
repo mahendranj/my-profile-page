@@ -1,0 +1,86 @@
+name: Sync GitHub Repos to projects.json
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # Every Monday at 08:30 AM IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync new public repos (preserving CEO toggles)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime
+
+          owner = "mahendranj"
+          skip = {"mahendranj", "my-profile-page"}
+          path = "data/projects.json"
+
+          with open(path, "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          existing_ids = {p["id"] for p in data["projects"]}
+          req = urllib.request.Request(
+              f"https://api.github.com/users/{owner}/repos?sort=updated&per_page=30",
+              headers={"User-Agent": "github-actions-sync", "Accept": "application/vnd.github+json"},
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              repos = json.loads(resp.read().decode("utf-8"))
+
+          added = 0
+          for r in repos:
+              if r.get("fork") or r["name"] in skip:
+                  continue
+              pid = f"gh-{r['name'].lower()}"
+              if pid in existing_ids:
+                  continue
+              lang = r.get("language") or "Code"
+              stars = r.get("stargazers_count", 0)
+              data["projects"].append({
+                  "id": pid,
+                  "title": r["name"].replace("-", " ").replace("_", " "),
+                  "category": "opensource",
+                  "tag": "GitHub • Open Source",
+                  "summary": r.get("description") or "Public GitHub project by Mahendran J.",
+                  "tech": [lang, f"★ {stars}"],
+                  "visible": False,
+                  "featured": False,
+                  "source": "github",
+                  "year": int(r["updated_at"][:4]),
+                  "thumbType": "gradient",
+                  "thumb": "linear-gradient(135deg, #0f172a, #4f46e5)",
+                  "thumbText": r["name"],
+                  "link": r["html_url"],
+                  "linkLabel": "View on GitHub →"
+              })
+              added += 1
+
+          if added:
+              data["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              with open(path, "w", encoding="utf-8") as f:
+                  json.dump(data, f, indent=2, ensure_ascii=False)
+                  f.write("\n")
+          print(f"Added {added} new repo(s).")
+          PY
+
+      - name: Commit changes if any
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/projects.json
+            git commit -m "chore: auto-sync new public repos (hidden pending CEO review)"
+            git push
+          else
+            echo "No new repositories to sync."
+          fi
